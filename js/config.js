@@ -4,7 +4,7 @@
 const CONFIG = {
   // Change to the deployed backend URL later, e.g. "https://your-api.example.com".
   // Use "" if the backend serves these files from the same address.
-  API_BASE_URL: "http://localhost:5000",
+  API_BASE_URL: "https://cloud-project-backend.vercel.app",
 
   // Development mode: no backend needed. Submissions are kept ONLY in this browser tab
   // (sessionStorage) and a banner is shown on every page. Nothing is sent to a database.
