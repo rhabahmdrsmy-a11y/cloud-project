@@ -5,7 +5,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const feedbackRoutes = require("./routes/feedback");
-
+const mongoose = require("mongoose");
 const app = express();
 
 app.disable("x-powered-by");
@@ -37,6 +37,28 @@ const origins = (process.env.CORS_ORIGIN || "")
 app.use(cors({ origin: origins.length ? origins : true }));
 
 app.use(express.json({ limit: "20kb" }));
+
+let mongoConnectionPromise;
+
+app.use("/api/feedback", async (req, res, next) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      if (!mongoConnectionPromise) {
+        mongoConnectionPromise = mongoose.connect(process.env.MONGODB_URI)
+          .catch((err) => {
+            mongoConnectionPromise = null;
+            throw err;
+          });
+      }
+
+      await mongoConnectionPromise;
+    }
+
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 app.get("/api/health", (_req, res) => res.json({ success: true, status: "ok" }));
 app.use("/api/feedback", feedbackRoutes);
