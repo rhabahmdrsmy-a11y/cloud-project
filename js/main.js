@@ -69,7 +69,7 @@ function renderLayout() {
           <img class="footer-logo" src="assets/images/sphinx-logo-horizontal.png" alt="Sphinx University">
           <nav class="footer-links">
             ${links.map(([href, , icon, label]) => `<a href="${href}"><i class="fa-solid ${icon}"></i> ${label}</a>`).join("")}
-            <a href="https://www.sphinx.edu.eg" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> www.sphinx.edu.eg</a>
+            <a href="https://www.sphinx.edu.eg" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> https://sphinx.edu.eg</a>
           </nav>
         </div>
         <p class="footer-note"><i class="fa-regular fa-copyright"></i> Sphinx University Student Feedback Portal. University project.</p>
